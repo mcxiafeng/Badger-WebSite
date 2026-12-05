@@ -56,6 +56,16 @@ ul { padding: 0; list-style: none; }
 .hero-art { position: relative; justify-self: center; width: min(100%, 510px); aspect-ratio: 1 / 1.08; }
 .hero-phone { position: absolute; top: 1%; right: 8%; width: 49%; height: auto; border: 5px solid #333540; border-radius: 28px; outline: 1px solid #b1b2ba; transform: rotate(5deg); box-shadow: 8px 18px 38px #33344633; }
 .hero-card { position: absolute; left: 1%; bottom: 21%; width: 65%; height: auto; border-radius: 5% / 8%; transform: rotate(-9deg); box-shadow: 4px 19px 30px #20212a42; }
+.section-about { background: var(--wash); }
+/* 介绍区容器只向右扩展：左边与全站 1120px 栏对齐（560 = 1120/2），右侧铺到页边 */
+.section-about .container { width: auto; margin-left: max(var(--gutter), calc(50% - 560px)); margin-right: var(--gutter); }
+.about-inner { display: grid; grid-template-columns: minmax(0, 700px) auto; justify-content: space-between; gap: clamp(40px, 5vw, 72px); align-items: center; }
+.about-lead { margin-top: 28px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 590; line-height: 1.6; color: var(--ink); }
+.about-body { margin-top: 20px; }
+.about-body p { color: var(--soft); font-size: clamp(15.5px, 1.3vw, 18px); line-height: 1.75; }
+.about-body p + p { margin-top: 12px; }
+.about-art { width: min(34vw, 560px); }
+.about-art img { width: 100%; height: auto; }
 .tour-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
 .tour-tabs { display: inline-flex; padding: 4px; background: #ebebf0; border-radius: 99px; flex-shrink: 0; }
 .tour-tabs button { border: 0; background: transparent; color: var(--soft); border-radius: inherit; padding: 8px 17px; font-size: 15px; min-height: 42px; }
@@ -162,6 +172,8 @@ html:has(.dl-dialog[open]) { overflow: hidden; }
 @media (max-width: 860px) {
   .tour-head { align-items: start; flex-direction: column; }
   .hero-inner { gap: 4px; }
+  .about-inner { grid-template-columns: 1fr; }
+  .about-art { justify-self: center; width: min(72%, 340px); margin: 28px 0 0; }
 }
 @media (max-width: 768px) {
   .nav-links { display: none; }
