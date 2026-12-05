@@ -10,7 +10,7 @@
   <meta property="og:title" content="Badger — 名片、联系人与待办">
   <meta property="og:description" content="出示自己的平台名片，收录新朋友，把后续约定记成待办。本地使用，也支持连接自己的同步服务。">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="assets/css/style.css?v=phone-viewport-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=download-dialog-2">
 </head>
 <body>
 
@@ -30,7 +30,7 @@
         <a href="#faq">常见问题</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-primary btn-sm" href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">下载 APK</a>
+        <a class="btn btn-primary btn-sm" data-dl-open href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">下载 APK</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="导航菜单">
           <span></span><span></span>
         </button>
@@ -42,7 +42,7 @@
 
       <a href="#faq">常见问题</a>
       <a href="https://github.com/mcxiafeng/Badger-Android" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">下载 APK</a>
+      <a data-dl-open href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">下载 APK</a>
     </div>
   </header>
 
@@ -55,7 +55,7 @@
           <h1 id="hero-title">交换名片，<br>记下约定。</h1>
           <p class="hero-sub">见面时，扫码存下新朋友的联系方式。<br>约好周六返图，就给这件事设个提醒。</p>
           <div class="actions">
-            <a class="btn btn-primary" href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">下载 APK</a>
+            <a class="btn btn-primary" data-dl-open href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">下载 APK</a>
             <a class="text-link" href="#features">看应用界面</a>
           </div>
           <p class="fine">免费开源 · 适用于 Android 8.0 及以上</p>
@@ -231,8 +231,8 @@
     <section class="download section" id="get">
       <div class="container">
       <h2>下载 Badger</h2>
-      <p class="lead">免费开源，无广告和内购。大多数 Android 手机选择 arm64-v8a 安装包。</p>
-      <div class="actions"><a class="btn btn-primary" href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">前往 GitHub Releases</a><a class="text-link" href="https://github.com/mcxiafeng/Badger-Android" target="_blank" rel="noopener">从源码构建</a></div>
+      <p class="lead">免费开源，无广告和内购。三种发布节奏，按更新频率挑选版本。</p>
+      <div class="actions"><a class="btn btn-primary" data-dl-open href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">选择版本下载</a><a class="text-link" href="https://github.com/mcxiafeng/Badger-Android" target="_blank" rel="noopener">从源码构建</a></div>
       </div>
     </section>
   </main>
@@ -274,6 +274,71 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=screen-stack-2"></script>
+  <!-- 下载版本选择弹窗；无 JavaScript 时下载入口仍直接跳转 GitHub Releases -->
+  <dialog class="dl-dialog" id="dl-dialog" aria-labelledby="dl-dialog-title">
+    <div class="dl-panel">
+      <div class="dl-head">
+        <h2 id="dl-dialog-title">选择下载版本</h2>
+        <button class="dl-close" type="button" aria-label="关闭">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="dl-intro">三个版本相互独立，可同时安装。多数手机选择 arm64-v8a 安装包。</p>
+      <div class="dl-source">
+        <span class="dl-source-label" id="dl-source-label">下载源</span>
+        <div class="dl-source-tabs" role="group" aria-labelledby="dl-source-label">
+          <button type="button" data-source="mirror" aria-pressed="true">镜像加速</button>
+          <button type="button" data-source="direct" aria-pressed="false">GitHub 直连</button>
+        </div>
+      </div>
+      <ul class="dl-channels">
+        <li class="dl-card" data-channel="foxfire">
+          <div class="dl-card-head">
+            <h3>Foxfire</h3>
+            <span class="dl-badge">每日预览</span>
+          </div>
+          <p class="dl-meta" data-dl-meta>正在获取最新版本…</p>
+          <p class="dl-desc">每天夜里自动构建的滚动更新，第一时间尝鲜最新功能；更新最快，偶尔会有不稳定。</p>
+          <a class="btn btn-primary dl-main" data-dl-main href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">下载 APK（arm64-v8a）</a>
+          <p class="dl-alt">
+            <a data-dl-abi="armeabi-v7a" href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener" hidden>armeabi-v7a</a>
+            <a data-dl-abi="x86_64" href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener" hidden>x86_64</a>
+            <span class="dl-alt-sep" aria-hidden="true">·</span>
+            <a data-dl-page href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">发布页</a>
+          </p>
+        </li>
+        <li class="dl-card" data-channel="trail">
+          <div class="dl-card-head">
+            <h3>Trail</h3>
+            <span class="dl-badge">每周测试</span>
+          </div>
+          <p class="dl-meta" data-dl-meta>正在获取最新版本…</p>
+          <p class="dl-desc">每周六发布一次，取自当周最新的每日构建；比每日预览稳妥，适合日常试用新功能。</p>
+          <a class="btn btn-primary dl-main" data-dl-main href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">下载 APK（arm64-v8a）</a>
+          <p class="dl-alt">
+            <a data-dl-abi="armeabi-v7a" href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener" hidden>armeabi-v7a</a>
+            <a data-dl-abi="x86_64" href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener" hidden>x86_64</a>
+            <span class="dl-alt-sep" aria-hidden="true">·</span>
+            <a data-dl-page href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">发布页</a>
+          </p>
+        </li>
+        <li class="dl-card" data-channel="hearth">
+          <div class="dl-card-head">
+            <h3>Hearth</h3>
+            <span class="dl-badge">正式版</span>
+          </div>
+          <p class="dl-meta" data-dl-meta>正在获取最新版本…</p>
+          <p class="dl-desc">手动发布、经过完整验收的稳定版本，更新最慢；适合长期日常使用。</p>
+          <a class="btn btn-primary dl-main" data-dl-main href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener">下载 APK（arm64-v8a）</a>
+          <p class="dl-alt">
+            <a data-dl-abi="armeabi-v7a" href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener" hidden>armeabi-v7a</a>
+            <a data-dl-abi="x86_64" href="https://github.com/mcxiafeng/Badger-Android/releases" target="_blank" rel="noopener" hidden>x86_64</a>
+          </p>
+        </li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="assets/js/main.js?v=download-dialog-2"></script>
 </body>
 </html>

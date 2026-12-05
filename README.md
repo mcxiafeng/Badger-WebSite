@@ -9,7 +9,7 @@ website/
 ├── index.html            # 全部内容与结构（中文文案）
 ├── assets/
 │   ├── css/style.css     # 产品展示、排版与响应式
-│   ├── js/main.js        # 移动菜单 / 四入口导览 / FAQ 定位
+│   ├── js/main.js        # 移动菜单 / 四入口导览 / FAQ 定位 / 下载版本弹窗
 │   └── img/
 │       ├── badger-logo.svg   # 官方 Logo（与 docs/assets 同源）
 │       ├── badger-icon.svg   # 圆角图标版（favicon / 导航 / 页脚）
@@ -48,6 +48,7 @@ python -m http.server 8080
 
 - **平台清单**见 [PlatformFields.kt](https://github.com/mcxiafeng/Badger-Android/blob/master/app/src/main/kotlin/top/mcxiafeng/badger/ocr/PlatformFields.kt)。平台栏展示常用的手动添加项，群链接识别和自定义平台在 FAQ 单列。
 - **社区链接**位于页脚。
+- **下载版本弹窗**：顶栏、移动菜单、首屏和「下载 Badger」区的下载入口统一打开 `#dl-dialog` 弹窗，展示 Foxfire（每日预览，固定 Tag `foxfire` 滚动更新）、Trail（每周测试，最新 `*-trail.*` Tag）和 Hearth（正式版，最新非预发布）三个渠道，说明三者的发布节奏差异，并提示三个包名相互独立。下载链接由 `assets/js/main.js` 调用 GitHub Releases API 实时解析（`api.github.com` 与 `gh-proxy.com` 镜像两路并发，先通先用；结果在 sessionStorage 缓存 10 分钟）；默认经 `gh-proxy.com` 镜像直下 APK，可切换 GitHub 直连；Foxfire 与 Trail 卡片及页脚保留发布页入口，Hearth 卡片不带发布页链接（未发布时主按钮直接指向 GitHub Releases）。镜像域名在 `main.js` 的 `MIRROR_PREFIX` 常量维护。渠道识别规则以 Badger 仓库 [docs/VERSIONING.md](https://github.com/mcxiafeng/Badger-Android/blob/master/docs/VERSIONING.md) 为准。关闭 JavaScript 时下载入口保持原样跳转 GitHub Releases 页面。
 - **展会摄影**取自 Euronewsweek Media 拍摄的 London Book Fair 2023，保留为早期站点素材。当前首屏使用真实应用首页，以及从 `home.webp` 裁出的名片特写 `home-card.webp`。[作品原页](https://unsplash.com/photos/busy-exhibition-hall-with-many-booths-and-attendees-KVvEpFVq_-U) · [Unsplash License](https://unsplash.com/license)
 - **平台图标**中的微信、QQ、B站、抖音、微博、GitHub、Telegram、Facebook 和网站取自 Android 客户端 `app/src/main/res/drawable/ic_*.xml` 的矢量路径，转换为深色背景上的单色 SVG。小红书和 X 使用 Simple Icons 14.15.0 的品牌字标。网页在浅色背景上将图标显示为深色。所有品牌标识仅用于指明兼容的平台。[小红书](https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/xiaohongshu.svg) · [X](https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/x.svg) · [品牌与许可说明](https://github.com/simple-icons/simple-icons/blob/14.15.0/DISCLAIMER.md)
 - **四个主页面**的 `home.webp`、`contacts.webp`、`todos.webp`、`me.webp` 均为 800 × 1520。它们从提交 `1f634151` 的 `MainActivity` 进入 `App`，沿真实主导航切换后在桌面 JVM 离屏渲染。首页展示平台名片，待办显示待处理和已完成事项；四图均保留对应底栏选中态，使用虚构资料。
