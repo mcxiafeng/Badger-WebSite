@@ -87,7 +87,7 @@ ul { padding: 0; list-style: none; }
 .screen-stack li:nth-child(3) { grid-column: 11 / span 8; margin-top: clamp(30px, 4vw, 56px); }
 .screen-stack li:first-child:nth-last-child(2) { grid-column: 3 / span 8; }
 .screen-stack li:nth-child(2):last-child { grid-column: 9 / span 8; }
-.screen-stack li:focus-within { z-index: 1; }
+.screen-stack li:has(:focus-visible) { z-index: 1; }
 .stack-shot {
   display: block;
   background: white;
@@ -142,9 +142,9 @@ ul { padding: 0; list-style: none; }
 .dl-panel { max-height: min(88vh, 780px); overflow: auto; padding: clamp(24px, 5vw, 38px) clamp(20px, 4vw, 40px); }
 .dl-head { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
 .dl-head h2 { font-size: clamp(27px, 4.5vw, 34px); }
-.dl-close { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin: -2px -6px 0 0; border: 0; border-radius: 99px; background: transparent; color: var(--soft); }
-.dl-close:hover { background: #eceef2; color: var(--ink); }
-.dl-close svg { width: 15px; height: 15px; }
+.dialog-close { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin: -2px -6px 0 0; border: 0; border-radius: 99px; background: transparent; color: var(--soft); }
+.dialog-close:hover { background: #eceef2; color: var(--ink); }
+.dialog-close svg { width: 15px; height: 15px; }
 .dl-intro { margin-top: 12px; max-width: 34em; color: var(--soft); font-size: 14.5px; }
 .dl-source { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .dl-source-label { font-size: 13px; font-weight: 600; color: var(--soft); }
@@ -167,7 +167,14 @@ ul { padding: 0; list-style: none; }
 .dl-alt a { color: var(--accent); font-weight: 550; }
 .dl-alt a:hover { text-decoration: underline; }
 .dl-alt-sep { color: #b9bcc6; }
-html:has(.dl-dialog[open]) { overflow: hidden; }
+html:has(.dl-dialog[open]), html:has(.shot-dialog[open]) { overflow: hidden; }
+
+/* ---------- 截图预览弹窗 ---------- */
+.shot-dialog { max-width: 94vw; padding: 0; border: 0; background: transparent; }
+.shot-dialog::backdrop { background: #20212ab8; }
+.shot-frame { position: relative; }
+.shot-frame img { display: block; max-width: min(92vw, 700px); max-height: 82vh; border-radius: 14px; }
+.shot-frame .dialog-close { position: absolute; top: 12px; right: 12px; margin: 0; }
 
 @media (max-width: 860px) {
   .tour-head { align-items: start; flex-direction: column; }
