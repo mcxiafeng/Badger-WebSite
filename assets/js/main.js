@@ -310,13 +310,50 @@
       }
     });
 
-    dlDialog.querySelector(".dl-close").addEventListener("click", function () {
+    dlDialog.querySelector(".dialog-close").addEventListener("click", function () {
       dlDialog.close();
     });
 
     /* 点击弹窗四周边缘（backdrop）关闭 */
     dlDialog.addEventListener("click", function (event) {
       if (event.target === dlDialog) dlDialog.close();
+    });
+  })();
+
+  /* ---------- 截图预览弹窗 ---------- */
+
+  const shotDialog = document.getElementById("shot-dialog");
+
+  (function shotLightbox() {
+    if (!shotDialog || typeof shotDialog.showModal !== "function") return;
+
+    var shotImg = shotDialog.querySelector("img");
+    var lastTrigger = null;
+
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest("a.stack-shot");
+      if (!link) return;
+      event.preventDefault();
+      shotImg.src = link.getAttribute("href");
+      var inner = link.querySelector("img");
+      shotImg.alt = inner ? inner.alt : "";
+      lastTrigger = link;
+      if (!shotDialog.open) shotDialog.showModal();
+    });
+
+    shotDialog.querySelector(".dialog-close").addEventListener("click", function () {
+      shotDialog.close();
+    });
+
+    /* 点击图片四周（backdrop）关闭 */
+    shotDialog.addEventListener("click", function (event) {
+      if (event.target === shotDialog) shotDialog.close();
+    });
+
+    /* 关闭后把焦点还给触发的链接，键盘用户可以继续 Tab 到下一张 */
+    shotDialog.addEventListener("close", function () {
+      var active = document.activeElement;
+      if (lastTrigger && (active === document.body || shotDialog.contains(active))) lastTrigger.focus();
     });
   })();
 

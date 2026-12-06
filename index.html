@@ -10,7 +10,7 @@
   <meta property="og:title" content="Badger — 名片、联系人与待办">
   <meta property="og:description" content="出示自己的平台名片，收录新朋友，把后续约定记成待办。本地使用，也支持连接自己的同步服务。">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="assets/css/style.css?v=about-6">
+  <link rel="stylesheet" href="assets/css/style.css?v=shot-2">
 </head>
 <body>
 
@@ -298,7 +298,7 @@
     <div class="dl-panel">
       <div class="dl-head">
         <h2 id="dl-dialog-title">选择下载版本</h2>
-        <button class="dl-close" type="button" aria-label="关闭">
+        <button class="dialog-close" type="button" aria-label="关闭">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </button>
       </div>
@@ -358,6 +358,16 @@
     </div>
   </dialog>
 
-  <script src="assets/js/main.js?v=download-dialog-2"></script>
+  <!-- 截图预览弹窗；无 JavaScript 时点截图仍直接打开原图文件 -->
+  <dialog class="shot-dialog" id="shot-dialog" aria-label="查看截图">
+    <figure class="shot-frame">
+      <img alt="">
+      <button class="dialog-close" type="button" aria-label="关闭">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </figure>
+  </dialog>
+
+  <script src="assets/js/main.js?v=shot-1"></script>
 </body>
 </html>
